@@ -14,7 +14,6 @@ import PopcornOverlay from './components/PopcornOverlay';
 import IceCreamOverlay from './components/IceCreamOverlay';
 import MasaOverlay from './components/MasaOverlay';
 import CategoryCarousel from './components/CategoryCarousel';
-import LanguageToggle from './components/LanguageToggle';
 import { useLanguage } from './context/LanguageContext';
 import { gsap } from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -209,7 +208,6 @@ export default function App() {
 
   return (
     <div ref={appRef} className="min-h-screen bg-canvas font-sans text-ink">
-      <LanguageToggle />
       <KnifeNavbar 
         activeCategory={activeCategory} 
         setActiveCategory={setActiveCategory} 
