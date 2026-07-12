@@ -4,16 +4,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import ProductCanvas from './ProductCanvas';
+import ReservationWizard from './ReservationWizard';
 import { useLanguage } from '../context/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ShawarmaShowcase = memo(function ShawarmaShowcase() {
+const PhoenixChickenShowcase = memo(function PhoenixChickenShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
   
   const text1Ref = useRef<HTMLDivElement>(null);
-  const text2Ref = useRef<HTMLDivElement>(null);
   const finalCardRef = useRef<HTMLDivElement>(null);
   
   const [isClipped, setIsClipped] = useState(false);
@@ -41,26 +41,15 @@ const ShawarmaShowcase = memo(function ShawarmaShowcase() {
       },
     });
 
-    // Frames 1 to 90 (roughly 0% to 50% of the image sequence, which is 0% to 35% of overall timeline)
-    // text1: Intro to the meat slicing
+    // text1: Intro to the meat slicing (now playing right before final card)
     tl.fromTo(text1Ref.current, 
       { opacity: 0, scale: 0.8, y: 50 },
       { opacity: 1, scale: 1, y: 0, duration: 10, ease: 'power2.out' },
-      0
+      40
     );
     tl.to(text1Ref.current, {
       opacity: 0, scale: 1.2, filter: 'blur(10px)', duration: 10, ease: 'power2.in'
-    }, 15);
-
-    // text2: Gathering and wrapping
-    tl.fromTo(text2Ref.current,
-      { opacity: 0, x: -50 },
-      { opacity: 1, x: 0, duration: 10, ease: 'power2.out' },
-      25
-    );
-    tl.to(text2Ref.current, {
-      opacity: 0, x: 50, duration: 10, ease: 'power2.in'
-    }, 40);
+    }, 55);
 
     // Final card: The image sequence finishes at 70. We animate the card in from 60 to 70.
     // It stays visible from 70 to 100 as the user continues to scroll.
@@ -88,9 +77,9 @@ const ShawarmaShowcase = memo(function ShawarmaShowcase() {
   return (
     <div ref={containerRef} className="relative w-full">
       <ProductCanvas 
-        folderPath="shawarma" 
-        baseName="shawarma_" 
-        frameCount={181}
+        folderPath="Goldenphoenix" 
+        baseName="GoldenPhoenix_" 
+        frameCount={121}
         containerHeight="700vh"
         sequenceDuration={70}
         scrollTriggerEnd="bottom bottom"
@@ -106,11 +95,7 @@ const ShawarmaShowcase = memo(function ShawarmaShowcase() {
           </p>
         </div>
 
-        <div ref={text2Ref} className="absolute inset-0 flex flex-col items-start justify-center pointer-events-none px-12 md:px-32 will-change-transform opacity-0 lg:mix-blend-normal mix-blend-overlay z-10">
-          <h2 className="text-6xl md:text-8xl font-serif text-white lg:text-[#2a170a] opacity-90 drop-shadow-2xl lg:drop-shadow-none font-medium max-w-lg leading-tight">
-            {t('showcaseText2Title')}
-          </h2>
-        </div>
+
 
         <div ref={finalCardRef} className="absolute inset-y-0 right-0 lg:left-0 flex items-center justify-end lg:justify-center pointer-events-none pr-0 z-20 overflow-hidden will-change-transform">
           <div 
@@ -125,44 +110,9 @@ const ShawarmaShowcase = memo(function ShawarmaShowcase() {
               {isClipped ? <ChevronLeft size={24} /> : <ChevronRight size={24} />}
             </button>
 
-            <div className="bg-[var(--color-ink)]/40 lg:bg-[var(--color-ink)]/80 backdrop-blur-lg p-8 rounded-2xl border border-[var(--color-cinnabar)]/20 shadow-2xl w-[90vw] sm:w-[400px]">
-              <h3 className="text-3xl font-serif font-bold text-white mb-2">{t('signatureShawarma')}</h3>
-              <p className="text-[var(--color-cinnabar)] text-2xl font-light mb-6">₦{totalPrice.toLocaleString()}</p>
-              
-              <div className="space-y-4 mb-8">
-                <label className="flex items-center space-x-3 cursor-pointer group">
-                  <input 
-                    type="checkbox" 
-                    checked={extras.sausage}
-                    onChange={(e) => setExtras({...extras, sausage: e.target.checked})}
-                    className="form-checkbox h-5 w-5 text-[var(--color-cinnabar)] rounded border-stone-600 bg-stone-800 focus:ring-[var(--color-cinnabar)] focus:ring-offset-stone-900" 
-                  />
-                  <span className="text-stone-300 group-hover:text-white transition-colors">{t('extraSausage')} (+₦500)</span>
-                </label>
-                <label className="flex items-center space-x-3 cursor-pointer group">
-                  <input 
-                    type="checkbox" 
-                    checked={extras.cheese}
-                    onChange={(e) => setExtras({...extras, cheese: e.target.checked})}
-                    className="form-checkbox h-5 w-5 text-[var(--color-cinnabar)] rounded border-stone-600 bg-stone-800 focus:ring-[var(--color-cinnabar)] focus:ring-offset-stone-900" 
-                  />
-                  <span className="text-stone-300 group-hover:text-white transition-colors">{t('doubleCheese')} (+₦800)</span>
-                </label>
-                <label className="flex items-center space-x-3 cursor-pointer group">
-                  <input 
-                    type="checkbox" 
-                    checked={extras.garlicSauce}
-                    onChange={(e) => setExtras({...extras, garlicSauce: e.target.checked})}
-                    className="form-checkbox h-5 w-5 text-[var(--color-cinnabar)] rounded border-stone-600 bg-stone-800 focus:ring-[var(--color-cinnabar)] focus:ring-offset-stone-900" 
-                  />
-                  <span className="text-stone-300 group-hover:text-white transition-colors">{t('extraGarlic')} (+₦200)</span>
-                </label>
-              </div>
-              
-              <button className="w-full py-4 bg-[var(--color-cinnabar)]/90 hover:bg-[var(--color-cinnabar)] backdrop-blur-sm text-white font-medium tracking-wide rounded-xl shadow-lg transition-colors border border-[var(--color-cinnabar)]/50 cursor-pointer flex justify-between px-6">
-                <span>{t('addToOrder')}</span>
-                <span>₦{totalPrice.toLocaleString()}</span>
-              </button>
+            <div className="bg-[#f5f4ef]/95 backdrop-blur-xl rounded-3xl border border-[#8B2C2C]/20 shadow-2xl w-[90vw] sm:w-[450px] h-[75vh] max-h-[700px] min-h-[500px] overflow-hidden flex flex-col relative">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[url('https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public/backgrounds/cherry-blossom.png')] bg-cover bg-no-repeat opacity-5 pointer-events-none mix-blend-multiply" />
+              <ReservationWizard />
             </div>
           </div>
         </div>
@@ -175,4 +125,4 @@ const ShawarmaShowcase = memo(function ShawarmaShowcase() {
   );
 });
 
-export default ShawarmaShowcase;
+export default PhoenixChickenShowcase;

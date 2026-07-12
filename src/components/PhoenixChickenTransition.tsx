@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ShawarmaTransition = memo(function ShawarmaTransition() {
+const PhoenixChickenTransition = memo(function PhoenixChickenTransition() {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
   const { t } = useLanguage();
@@ -81,7 +81,7 @@ const ShawarmaTransition = memo(function ShawarmaTransition() {
           textShadow: '2px 4px 10px rgba(62, 39, 35, 0.15), -1px -1px 2px rgba(255,255,255,0.8)'
         }}
       >
-        {t('shawarma')}
+        {t('phoenixChicken')}
       </h2>
       <p className="absolute bottom-1/4 text-[#5c4033] opacity-60 font-medium tracking-[0.3em] text-sm uppercase will-change-transform">
         {t('catMainsBites')}
@@ -90,4 +90,4 @@ const ShawarmaTransition = memo(function ShawarmaTransition() {
   );
 });
 
-export default ShawarmaTransition;
+export default PhoenixChickenTransition;

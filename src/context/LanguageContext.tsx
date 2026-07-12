@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-type Language = 'en' | 'ha';
+type Language = 'en' | 'zh' | 'ms';
 
 interface Translations {
   [key: string]: {
     en: string;
-    ha: string;
+    zh: string;
+    ms: string;
   };
 }
 
@@ -13,269 +14,108 @@ export const translations: Translations = {
   // Hero
   heroSubtitle: {
     en: 'Culinary precision meets natural ingredients. Experience our curated selection of artisanal dishes.',
-    ha: 'Kwarewar girki da sinadarai na halitta. Kware da zaɓaɓɓun jita-jita na musamman.',
+    zh: '烹饪精度与天然原料的结合。体验我们精选的手工菜肴。',
+    ms: 'Ketepatan kulinari bertemu ramuan semula jadi. Alami pilihan hidangan artisan kami yang disusun rapi.',
   },
   heroPhase2: {
     en: 'Immersed in Flavor',
-    ha: 'Nitse A Cikin Ɗanɗano',
+    zh: '沉浸在风味中',
+    ms: 'Tenggelam dalam Rasa',
   },
   heroPhase3Title: {
     en: 'Artisanal Mastery',
-    ha: 'Kwarewar Sana\'a',
+    zh: '手工精通',
+    ms: 'Penguasaan Artisan',
   },
   heroPhase3Desc: {
     en: 'Down to the last grain.',
-    ha: 'Har zuwa ƙwayar ƙarshe.',
+    zh: '直到最后一粒。',
+    ms: 'Sehingga ke butiran terakhir.',
   },
   heroPhase4: {
     en: 'Savor the Extraordinary',
-    ha: 'Daɗin Abin Mamaki',
+    zh: '品味非凡',
+    ms: 'Nikmati Luar Biasa',
   },
   viewMenu: {
     en: 'View Menu',
-    ha: 'Duba Menu',
+    zh: '查看菜单',
+    ms: 'Lihat Menu',
   },
   
   // Discover
   discoverTitle: {
     en: 'Discover the Taste',
-    ha: 'Gano Daɗin',
+    zh: '发现味道',
+    ms: 'Temui Rasa',
   },
   discoverText: {
     en: 'Where passion meets precision in every bite. Our culinary journey is crafted to elevate your senses and bring the authentic taste of tradition to your table.',
-    ha: 'Inda kwarewa ta haɗu da daɗi a kowane loma. An tsara tafiyar girkin mu don ɗaukaka hankalinku kuma kawo muku ainihin ɗanɗanon gargajiya a teburin ku.',
+    zh: '在每一口中热情与精确相遇。我们的烹饪之旅旨在提升您的感官，并将传统的真实味道带到您的餐桌。',
+    ms: 'Di mana minat bertemu ketepatan dalam setiap gigitan. Perjalanan kulinari kami direka untuk meningkatkan deria anda dan membawa rasa tradisi yang asli ke meja anda.',
   },
   
-  // Categories (Navbar & Sections)
-  
-  catDuck: { en: 'Roasted Herbal Duck', ha: 'Roasted Herbal Duck' },
-  duck: { en: 'Roasted Herbal Duck', ha: 'Roasted Herbal Duck' },
-  ancientChicken: { en: 'Ancient Roasted Chicken', ha: 'Ancient Roasted Chicken' },
-  celestialBun: { en: 'Celestial Bun', ha: 'Celestial Bun' },
-  catChicken: { en: 'Chicken', ha: 'Chicken' },
-  catNoodles: { en: 'Noodles', ha: 'Noodles' },
-  catSidesDesserts: { en: 'Sides & Desserts', ha: 'Sides & Desserts' },
-  catDrinks: { en: 'Drinks', ha: 'Drinks' },
-catAll: {
+  // Categories (Navbar & Sections)  
+  catDuck: { en: 'Roasted Herbal Duck', zh: '药材烤鸭', ms: 'Itik Panggang Herba' },
+  duck: { en: 'Roasted Herbal Duck', zh: '药材烤鸭', ms: 'Itik Panggang Herba' },
+  ancientChicken: { en: 'Ancient Roasted Chicken', zh: '古法烤鸡', ms: 'Ayam Panggang Purba' },
+  celestialBun: { en: 'Celestial Bun', zh: '天界包子', ms: 'Sanggul Syurgawi' },
+  catChicken: { en: 'Chicken', zh: '鸡肉', ms: 'Ayam' },
+  catNoodles: { en: 'Noodles', zh: '面条', ms: 'Mi' },
+  catSidesDesserts: { en: 'Sides & Desserts', zh: '配菜和甜点', ms: 'Sampingan & Pencuci Mulut' },
+  catDrinks: { en: 'Drinks', zh: '饮料', ms: 'Minuman' },
+  catAll: {
     en: 'All',
-    ha: 'Duka',
+    zh: '全部',
+    ms: 'Semua',
   },
-  catLocalClassics: {
-    en: 'Local Classics',
-    ha: 'Abincin Gargajiya',
-  },
-  catMainsBites: {
-    en: 'Mains & Bites',
-    ha: 'Kananan & Manyan Abinci',
-  },
-  catPastriesSnacks: {
-    en: 'Pastries & Snacks',
-    ha: 'Wainar & Kananan Abinci',
-  },
-  catChillersDrinks: {
-    en: 'Chillers & Drinks',
-    ha: 'Abubuwan Sha',
+
+  phoenixChicken: {
+    en: 'Golden Phoenix Chicken',
+    zh: '金凤凰鸡',
+    ms: 'Ayam Phoenix Emas',
   },
   
-  // Menu Items
-  kosai: { en: 'Kosai', ha: 'Kosai' },
-  dambu: { en: 'Dambu', ha: 'Dambu' },
-  zogale: { en: 'Zogale', ha: 'Zogale' },
-  moimoi: { en: 'Moi Moi', ha: 'Moi Moi' },
-  friedRice: { en: 'Fried Rice', ha: 'Shinkafa da Miya' },
-  chineseRice: { en: 'Chinese Rice', ha: 'Shinkafar China' },
-  specialNoodles: { en: 'Special Noodles', ha: 'Noodles Na Musamman' },
-  roastedChicken: { en: 'Roasted Chicken', ha: 'Gashashen Kaza' },
-  pizza: { en: 'Pizza', ha: 'Pizza' },
-  bread: { en: 'Bread', ha: 'Burodi' },
-  cake: { en: 'Cake', ha: 'Kek' },
-  chinChin: { en: 'Chin Chin', ha: 'Chin Chin' },
-  yoghurt: { en: 'Yoghurt', ha: 'Yogurt' },
-  yoghurtFura: { en: 'Yoghurt Fura', ha: 'Fura Da Nono' },
-  sobo: { en: 'Sobo', ha: 'Zobo' },
-  tamarind: { en: 'Tamarind', ha: 'Tsamiya' },
-  ginger: { en: 'Ginger', ha: 'Citta' },
-  freshJuice: { en: 'Fresh Juice', ha: 'Lemun Itace' },
-  fruitSalad: { en: 'Fruit Salad', ha: 'Hadaddiyar \'Ya\'yan Itace' },
-  kunu: { en: 'Kunu', ha: 'Kunu' },
-  
-  // Coming soon
-  localClassicsSoon: {
-    en: 'Local Classics Coming Soon',
-    ha: 'Abincin Gargajiya Yana Zuwa Nan Bada Jimawa Ba',
-  },
-  pastriesSoon: {
-    en: 'Pastries Coming Soon',
-    ha: 'Wainar Yana Zuwa Nan Bada Jimawa Ba',
-  },
-  chillersSoon: {
-    en: 'Chillers Coming Soon',
-    ha: 'Abubuwan Sha Suna Zuwa Nan Bada Jimawa Ba',
-  },
-  
-  // Shawarma Transition
-  shawarma: {
-    en: 'Shawarma',
-    ha: 'Shawarma',
-  },
-  
-  // Popcorn
-  popcorn: {
-    en: 'Popcorn',
-    ha: 'Guguru',
-  },
-  popcornTitle: {
-    en: 'Artisanal Caramel Popcorn',
-    ha: 'Guguru Mai Zaƙin Caramel',
-  },
-  popcornDesc: {
-    en: 'Air-popped to perfection, glazed in rich buttery caramel.',
-    ha: 'An toya cikin kwarewa sannan an sa mashi zallar caramel.',
-  },
-  popcornName: {
-    en: 'Caramel Popcorn',
-    ha: 'Guguru Mai Caramel',
-  },
-  extraCaramel: {
-    en: 'Extra Caramel Drizzle',
-    ha: 'Ƙarin Caramel',
-  },
-  seaSalt: {
-    en: 'Coarse Sea Salt Dash',
-    ha: 'Ƙarin Gishirin Teda',
-  },
-  
-  // Masa
-  masa: {
-    en: 'Masa',
-    ha: 'Masa',
-  },
-  masaTitle: {
-    en: 'Authentic Golden Hausa Masa',
-    ha: 'Zallar Masar Hausa Mai Kyau',
-  },
-  masaDesc: {
-    en: 'Pan-fried to golden perfection, fluffy on the inside.',
-    ha: 'An soya cikin kwanon kasa, mai laushi a ciki.',
-  },
-  masaName: {
-    en: 'Traditional Masa',
-    ha: 'Masar Gargajiya',
-  },
-  portionSize: {
-    en: 'Portion Size',
-    ha: 'Yawan Raba',
-  },
-  pieces_3: {
-    en: '3 Pieces',
-    ha: 'Kwaya Uku',
-  },
-  pieces_6: {
-    en: '6 Pieces',
-    ha: 'Kwaya Shida',
-  },
-  pieces_12: {
-    en: '12 Pieces',
-    ha: 'Kwaya Goma Sha Biyu',
-  },
-  dipsSpices: {
-    en: 'Dips & Spices',
-    ha: 'Miya Da Yaji',
-  },
-  extraYaji: {
-    en: 'Extra Red Yaji Spice',
-    ha: 'Karin Yaji',
-  },
-  miyanTaushe: {
-    en: 'Miyan Taushe Dip',
-    ha: 'Miyan Taushe',
-  },
-  honeyDrizzle: {
-    en: 'Honey Drizzle',
-    ha: 'Zuma',
-  },
-  
-  icecream: {
-    en: 'Ice Cream',
-    ha: 'Kankara Zaki',
-  },
-  icecreamTitle: {
-    en: 'Rich Vanilla Bean & Chocolate Ribbon',
-    ha: 'Zallar Vanilla Da Chocolate Ribbon',
-  },
-  icecreamDesc: {
-    en: 'Hand-churned gelato, dripping with artisanal sauces.',
-    ha: 'Gelato wanda aka sarrafa da hannu, tare da hadin masu kyau.',
-  },
-  icecreamName: {
-    en: 'Artisanal Ice Cream',
-    ha: 'Zallar Kankara Zaki',
-  },
-  flavors: {
-    en: 'Flavors',
-    ha: 'Kala-Kala',
-  },
-  flavor_vanilla: {
-    en: 'Vanilla',
-    ha: 'Vanilla',
-  },
-  flavor_chocolate: {
-    en: 'Chocolate',
-    ha: 'Chocolate',
-  },
-  flavor_mix: {
-    en: 'Mix',
-    ha: 'Hade',
-  },
-  toppings: {
-    en: 'Toppings',
-    ha: 'Kari Diga',
-  },
-  extraSyrup: {
-    en: 'Extra Chocolate Syrup',
-    ha: 'Karin Chocolate Syrup',
-  },
-  peanuts: {
-    en: 'Crushed Peanuts',
-    ha: 'Gyada',
-  },
-  sprinkles: {
-    en: 'Sprinkles',
-    ha: 'Sprinkles',
-  },
-  
-  // Shawarma Showcase
+  // Showcase
   showcaseText1Title: {
     en: 'Perfectly Sliced',
-    ha: 'An Yanka Daidai',
+    zh: '完美切片',
+    ms: 'Dihiris Sempurna',
   },
   showcaseText1Desc: {
     en: 'Slow-roasted and carved with precision for maximum flavor.',
-    ha: 'An gasa a hankali sannan an yanka da gwaninta don samun cikakken ɗanɗano.',
+    zh: '慢烤并精确雕刻，以达到最大风味。',
+    ms: 'Panggang perlahan dan diukir dengan tepat untuk rasa maksimum.',
   },
   showcaseText2Title: {
     en: 'Crispy and Succulent',
-    ha: 'An Nannade Da Dumi',
+    zh: '酥脆多汁',
+    ms: 'Rangup dan Berair',
   },
   signatureShawarma: {
-    en: 'Peking Duck',
-    ha: 'Peking Duck',
+    en: 'Golden Phoenix Chicken',
+    zh: '金凤凰鸡',
+    ms: 'Ayam Phoenix Emas',
   },
   extraSausage: {
     en: 'Extra Pancakes',
-    ha: 'Cikakken Tsiran Naman', // or 'Karin tsiran nama'
+    zh: '加煎饼',
+    ms: 'Lempeng Tambahan',
   },
   doubleCheese: {
     en: 'Extra Hoisin Sauce',
-    ha: 'Cikakken Cuku',
+    zh: '加海鲜酱',
+    ms: 'Sos Hoisin Tambahan',
   },
   extraGarlic: {
     en: 'Extra Creamy Plum Sauce',
-    ha: 'Ƙarin Miya Ta Tafarnuwa',
+    zh: '加梅子酱',
+    ms: 'Sos Plum Tambahan',
   },
   addToOrder: {
     en: 'Add to Order',
-    ha: 'Saka A Cikin Sayayya',
+    zh: '添加到订单',
+    ms: 'Tambah Pesanan',
   },
 };
 

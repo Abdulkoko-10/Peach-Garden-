@@ -7,13 +7,12 @@ import { useRef, useState, useEffect } from 'react';
 import KnifeNavbar from './components/KnifeNavbar';
 import HeroSequence from './components/HeroSequence';
 import RealLanterns from './components/RealLanterns';
-import ShawarmaShowcase from './components/ShawarmaShowcase';
-import ShawarmaTransition from './components/ShawarmaTransition';
+import PhoenixChickenShowcase from './components/PhoenixChickenShowcase';
+import PhoenixChickenTransition from './components/PhoenixChickenTransition';
 import ProductCanvas from './components/ProductCanvas';
-import PopcornOverlay from './components/PopcornOverlay';
-import IceCreamOverlay from './components/IceCreamOverlay';
-import MasaOverlay from './components/MasaOverlay';
 import CategoryCarousel from './components/CategoryCarousel';
+import ReservationModal from './components/ReservationModal';
+import { CalendarPlus } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 import { gsap } from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -24,11 +23,12 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [activeProduct, setActiveProduct] = useState('shawarma'); // 'shawarma' or 'popcorn'
+  const [activeProduct, setActiveProduct] = useState('phoenixChicken');
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const { t } = useLanguage();
 
   const duckItems = [
-    { id: 'shawarma', name: 'Peking Duck', available: true, image: 'https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public/shawarma/shawarma_181.jpg' },
+    { id: 'pekingDuck', name: 'Peking Duck', available: false },
     { id: 'duckRice', name: 'Roasted Herbal Duck Rice', available: false },
     { id: 'drumstickDuckRice', name: 'Roasted Herbal Drumstick Duck Rice', available: false },
     { id: 'duckNoodles', name: 'Roasted Herbal Duck Noodles', available: false },
@@ -37,6 +37,7 @@ export default function App() {
   ];
 
   const chickenItems = [
+    { id: 'phoenixChicken', name: 'Golden Phoenix Chicken', available: true, image: 'https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public/Goldenphoenix/GoldenPhoenix_121.jpg' },
     { id: 'phoenixChickenRice', name: 'Golden Phoenix Chicken Rice', available: false },
     { id: 'ancientChickenRice', name: 'Ancient Roasted Chicken Rice', available: false },
     { id: 'ancientChicken', name: 'Ancient Roasted Chicken', available: false }
@@ -50,8 +51,6 @@ export default function App() {
   ];
 
   const sidesDessertsItems = [
-    { id: 'masa', name: 'Golden Masa', available: true, image: 'https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public/masa/masa_101.jpg' },
-    { id: 'popcorn', name: 'Caramel Popcorn', available: true, image: 'https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public/popcorn/popcorn_101.jpg' },
     { id: 'appleSoup', name: 'Stewed Apple Essence Soup', available: false },
     { id: 'garlicVeg', name: 'Garlic Oil Vegetables', available: false },
     { id: 'fragrantRice', name: 'Fragrant Rice', available: false },
@@ -65,7 +64,6 @@ export default function App() {
     { id: 'luckyStar', name: 'Lucky Star', available: false },
     { id: 'lemongrassMist', name: 'Lemongrass Pandan Mist', available: false },
     { id: 'iLoveYou', name: 'I Love You', available: false },
-    { id: 'icecream', name: 'Artisan Ice Cream', available: true, image: 'https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public/icecream/icecream_080.jpg' }
   ];
 
   const drinksItems = [
@@ -107,9 +105,7 @@ export default function App() {
     }
 
     let containerId = '';
-    if (['shawarma'].includes(activeProduct)) containerId = 'duck-viewer';
-    else if (['masa', 'popcorn'].includes(activeProduct)) containerId = 'sides-viewer';
-    else if (['icecream'].includes(activeProduct)) containerId = 'sides-viewer';
+    if (['phoenixChicken'].includes(activeProduct)) containerId = 'chicken-viewer';
 
     if (containerId) {
       // Use setTimeout to ensure DOM updates (Canvas unmount/remount) have occurred
@@ -232,21 +228,21 @@ export default function App() {
 
       {/* Duck Section */}
       <section ref={duckRef} className="w-full bg-canvas" id="duck-viewer">
-        <div id="shawarma">
-          {activeProduct === 'shawarma' ? (
-            <div key="shawarma-view">
-              <ShawarmaTransition />
-              <ShawarmaShowcase />
-            </div>
-          ) : (
-            <CategoryCarousel title={t('catDuck')} items={duckItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
-          )}
-        </div>
+        <CategoryCarousel title={t('catDuck')} items={duckItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       </section>
 
       {/* Chicken Section */}
       <section ref={chickenRef} className="w-full bg-canvas" id="chicken-viewer">
-        <CategoryCarousel title={t('catChicken')} items={chickenItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
+        <div id="phoenixChicken">
+          {activeProduct === 'phoenixChicken' ? (
+            <div key="phoenixChicken-view">
+              <PhoenixChickenTransition />
+              <PhoenixChickenShowcase />
+            </div>
+          ) : (
+            <CategoryCarousel title={t('catChicken')} items={chickenItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
+          )}
+        </div>
       </section>
 
       {/* Noodles Section */}
@@ -256,48 +252,27 @@ export default function App() {
 
       {/* Sides & Desserts Section */}
       <section ref={sidesRef} className="w-full bg-canvas" id="sides-viewer">
-        {activeProduct === 'masa' ? (
-           <div key="masa-view">
-              <ProductCanvas
-                fullPathBase="/masa/masa_"
-                frameCount={101}
-                containerHeight="400vh"
-                sequenceDuration={100}
-              >
-                <MasaOverlay />
-              </ProductCanvas>
-           </div>
-        ) : activeProduct === 'popcorn' ? (
-           <div key="popcorn-view">
-              <ProductCanvas
-                fullPathBase="/popcorn/popcorn_"
-                frameCount={101}
-                containerHeight="400vh"
-                sequenceDuration={100}
-              >
-                <PopcornOverlay />
-              </ProductCanvas>
-           </div>
-        ) : activeProduct === 'icecream' ? (
-           <div key="icecream-view">
-              <ProductCanvas
-                fullPathBase="/icecream/icecream_"
-                frameCount={80}
-                containerHeight="400vh"
-                sequenceDuration={100}
-              >
-                <IceCreamOverlay />
-              </ProductCanvas>
-           </div>
-        ) : (
-          <CategoryCarousel title={t('catSidesDesserts')} items={sidesDessertsItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
-        )}
+        <CategoryCarousel title={t('catSidesDesserts')} items={sidesDessertsItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       </section>
 
       {/* Drinks Section */}
       <section ref={drinksRef} className="w-full bg-canvas" id="drinks-viewer">
         <CategoryCarousel title={t('catDrinks')} items={drinksItems} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       </section>
+
+      {/* Floating Book Button */}
+      <button 
+        onClick={() => setIsBookingModalOpen(true)}
+        className="fixed top-6 right-6 z-40 bg-[#8B2C2C] hover:bg-[#722222] text-[#f5f4ef] px-5 py-3 rounded-full font-serif font-bold tracking-widest uppercase text-sm shadow-xl transition-transform hover:scale-105 flex items-center gap-2 border border-[#f5f4ef]/20"
+      >
+        <CalendarPlus className="w-4 h-4" />
+        <span className="hidden sm:inline">Book Table</span>
+      </button>
+
+      <ReservationModal 
+        isOpen={isBookingModalOpen} 
+        onClose={() => setIsBookingModalOpen(false)} 
+      />
     </div>
   );
 }

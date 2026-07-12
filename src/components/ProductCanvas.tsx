@@ -59,8 +59,8 @@ const ProductCanvas = forwardRef<ProductCanvasRef, ProductCanvasProps & { fullPa
       const localPath = fullPathBase ? `${fullPathBase}${num}.jpg` : `/${folderPath}/${baseName}${num}.jpg`;
       const localSrc = localPath;
       const githubSrc = fullPathBase 
-        ? `https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public${localPath}`
-        : `https://raw.githubusercontent.com/Abdulkoko-10/Snubak-Foods/Abdulkoko-10-public/public/${folderPath}/${baseName}${num}.jpg`;
+        ? `https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public${localPath}`
+        : `https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public/${folderPath}/${baseName}${num}.jpg`;
 
       img.onload = () => {
         if (i === 0) render(); // render first frame when it loads

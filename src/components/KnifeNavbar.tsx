@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChefHat, ConciergeBell, UtensilsCrossed, Leaf, Croissant, CupSoda, Menu as MenuIcon, X } from 'lucide-react';
+import { ConciergeBell, UtensilsCrossed, Leaf, Croissant, CupSoda, Menu as MenuIcon, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export const categories = [
   { name: 'All', langKey: 'catAll', icon: Leaf, subItems: [] },
   { name: 'Roasted Herbal Duck', langKey: 'catDuck', icon: ConciergeBell, subItems: [
-    { name: 'Peking Duck', langKey: 'shawarma', id: 'shawarma' },
     { name: 'Roasted Herbal Duck Rice', langKey: 'duckRice', id: 'duckRice' },
     { name: 'Roasted Herbal Drumstick Duck Rice', langKey: 'drumstickDuckRice', id: 'drumstickDuckRice' },
     { name: 'Roasted Herbal Duck Noodles', langKey: 'duckNoodles', id: 'duckNoodles' },
@@ -14,6 +13,7 @@ export const categories = [
     { name: 'Roasted Herbal Duck', langKey: 'duck', id: 'duck' }
   ] },
   { name: 'Chicken', langKey: 'catChicken', icon: UtensilsCrossed, subItems: [
+    { name: 'Golden Phoenix Chicken', langKey: 'phoenixChicken', id: 'phoenixChicken' },
     { name: 'Golden Phoenix Chicken Rice', langKey: 'phoenixChickenRice', id: 'phoenixChickenRice' },
     { name: 'Ancient Roasted Chicken Rice', langKey: 'ancientChickenRice', id: 'ancientChickenRice' },
     { name: 'Ancient Roasted Chicken', langKey: 'ancientChicken', id: 'ancientChicken' }
@@ -25,8 +25,6 @@ export const categories = [
     { name: 'Warrior Noodles', langKey: 'warriorNoodles', id: 'warriorNoodles' },
   ] },
   { name: 'Sides & Desserts', langKey: 'catSidesDesserts', icon: Croissant, subItems: [
-    { name: 'Golden Masa', langKey: 'masa', id: 'masa' },
-    { name: 'Caramel Popcorn', langKey: 'popcorn', id: 'popcorn' },
     { name: 'Stewed Apple Essence Soup', langKey: 'appleSoup', id: 'appleSoup' },
     { name: 'Garlic Oil Vegetables', langKey: 'garlicVeg', id: 'garlicVeg' },
     { name: 'Fragrant Rice', langKey: 'fragrantRice', id: 'fragrantRice' },
@@ -40,7 +38,6 @@ export const categories = [
     { name: 'Lucky Star', langKey: 'luckyStar', id: 'luckyStar' },
     { name: 'Lemongrass Pandan Mist', langKey: 'lemongrassMist', id: 'lemongrassMist' },
     { name: 'I Love You', langKey: 'iLoveYou', id: 'iLoveYou' },
-    { name: 'Artisan Ice Cream', langKey: 'icecream', id: 'icecream' },
   ] },
   { name: 'Drinks', langKey: 'catDrinks', icon: CupSoda, subItems: [
     { name: 'Chinese Tea', langKey: 'chineseTea', id: 'chineseTea' },
@@ -158,9 +155,9 @@ export default function KnifeNavbar({ activeCategory, setActiveCategory, activeP
           {/* Bottom sharp edge highlight */}
           <div className="absolute bottom-0 left-6 right-0 h-[2px] bg-gradient-to-b from-white/10 via-white/80 to-[#9A968E] shadow-[0_1px_1px_rgba(0,0,0,0.05)] pointer-events-none opacity-90 z-20 rounded-bl-full"></div>
           
-          {/* Chef Hat Logo */}
+          {/* Logo */}
           <div className="mr-6 ml-4 flex items-center justify-center relative z-10">
-              <ChefHat className="w-8 h-8 text-ink/80 stroke-[1.2] drop-shadow-[0_1px_0_rgba(255,255,255,1)]" />
+              <img src="https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public/logo.jpg" alt="Peach Garden Logo" className="w-10 h-10 object-cover rounded-full border border-ink/20 shadow-sm drop-shadow-[0_1px_0_rgba(255,255,255,1)]" />
           </div>
 
           {/* HOME Active Block */}
@@ -293,9 +290,9 @@ export default function KnifeNavbar({ activeCategory, setActiveCategory, activeP
 
                   {/* Inner Scrolling Container */}
                   <div className="absolute inset-0 overflow-y-auto overflow-x-hidden blade-scrollbar flex flex-col items-center py-10 z-40">
-                      {/* Chef Hat */}
+                      {/* Logo */}
                       <div className="mt-2 mb-6">
-                         <ChefHat className="w-8 h-8 text-ink/80 stroke-[1.2] drop-shadow-[0_1px_0_rgba(255,255,255,1)]" />
+                         <img src="https://raw.githubusercontent.com/Abdulkoko-10/Peach-Garden-/Abdulkoko-10-Garden/public/logo.jpg" alt="Peach Garden Logo" className="w-10 h-10 object-cover rounded-full border border-ink/20 shadow-sm drop-shadow-[0_1px_0_rgba(255,255,255,1)]" />
                       </div>
 
                       {/* HOME Active Block */}
